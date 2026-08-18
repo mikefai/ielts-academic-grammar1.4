@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Academic Grammar Lab Suite: Band 4.0 to 7.0 Calibration</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ielts: {
+              navy: '#0A2540',
+              blue: '#0066CC',
+              crimson: '#D91A2A',
+              slate: '#4A5568',
+              lightBlue: '#E6F0FA',
+              emerald: '#10B981',
+              amber: '#F59E0B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom CSS for focus ring, print styles and interactive states */
+    .focus-ring:focus-visible {
+      outline: 3px solid #0066CC;
+      outline-offset: 2px;
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A0AEC0;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #E2E8F0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- TOP HEADER (no-print) -->
+  <header class="no-print bg-ielts-navy text-white py-5 px-6 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-graduation-cap text-4xl text-ielts-blue"></i>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">IELTS Academic Grammar Lab Suite</h1>
+          <p class="text-xs text-gray-300">Targeted Diagnostics & Training Modules (Band 4.0 &rarr; 7.0 Calibration)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="window.print();" class="bg-ielts-blue hover:bg-blue-700 text-white font-medium text-sm py-2 px-4 rounded transition focus-ring" aria-label="Print this suite homepage">
+          <i class="fa-solid fa-print mr-2"></i>Print Syllabus
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- IELTS DISCLAIMER ACCORDING TO GUARDRAILS -->
+  <div class="bg-slate-100 border-b border-gray-200 py-2 px-6 text-center text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto">
+      <i class="fa-solid fa-circle-info mr-1 text-slate-500"></i>
+      Independent practice resource — not an official IELTS product or score. Calibrated to Grammatical Range and Accuracy (GRA) criteria.
+    </div>
+  </div>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+    
+    <!-- 1. HERO SECTION -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 space-y-6">
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block bg-ielts-lightBlue text-ielts-blue text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Curriculum Outline</span>
+        <h2 class="text-3xl font-extrabold text-ielts-navy tracking-tight">Unlock Band 7.0+ Grammatical Accuracy</h2>
+        <p class="text-gray-600 text-lg leading-relaxed">
+          In IELTS Academic Writing and Speaking, grammatical errors act as severe ceilings. While basic communication is possible at Band 4.0 or 5.0, university admission requires Band 7.0, which demands a wide range of structures with **frequent error-free sentences**. 
+        </p>
+        <p class="text-sm text-slate-500">
+          This diagnostic-driven workspace allows you to target specific grammatical bottlenecks, analyze error patterns, and practice corrections using authentic academic contexts.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. LAB SELECTION GRID -->
+    <section class="space-y-6">
+      <h3 class="text-xl font-bold text-ielts-navy border-b border-gray-200 pb-2">Active Training Laboratories</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Sentence Boundaries -->
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex flex-col justify-between hover:border-ielts-blue transition duration-200 group">
+          <div class="space-y-4">
+            <div class="flex justify-between items-start">
+              <span class="p-3 bg-ielts-lightBlue rounded-lg text-ielts-blue group-hover:bg-ielts-blue group-hover:text-white transition duration-200">
+                <i class="fa-solid fa-scissors text-xl"></i>
+              </span>
+              <span id="boundaries-status-badge" class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase">
+                Loading...
+              </span>
+            </div>
+            <h4 class="text-xl font-bold text-ielts-navy">Module 1: Sentence Boundaries</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Target comma splices, fused run-ons, and fragments. Learn to establish clean clause limits and integrate subordinating modifiers for higher cohesion scores.
+            </p>
+            <div class="border-t border-gray-100 pt-3 text-xs text-slate-400 space-y-1">
+              <p><i class="fa-regular fa-clock mr-1"></i> <strong>Estimated Study Time:</strong> 45 minutes</p>
+              <p><i class="fa-solid fa-list-check mr-1"></i> <strong>Interactions:</strong> 28 diagnostic & practice tasks</p>
+            </div>
+          </div>
+          <div class="pt-6">
+            <a href="./sentence-boundaries-lab/index.html" class="inline-flex items-center justify-center w-full bg-ielts-navy hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded transition focus-ring text-xs shadow-sm">
+              Enter Boundaries Lab <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Subject-Verb Agreement -->
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex flex-col justify-between hover:border-ielts-blue transition duration-200 group">
+          <div class="space-y-4">
+            <div class="flex justify-between items-start">
+              <span class="p-3 bg-ielts-lightBlue rounded-lg text-ielts-blue group-hover:bg-ielts-blue group-hover:text-white transition duration-200">
+                <i class="fa-solid fa-sliders text-xl"></i>
+              </span>
+              <span id="sva-status-badge" class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase">
+                Loading...
+              </span>
+            </div>
+            <h4 class="text-xl font-bold text-ielts-navy">Module 2: Subject–Verb Agreement</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Resolve agreement issues under academic complexity (prepositional phrase insertion, collective nouns, relative clause intersections, compound structures).
+            </p>
+            <div class="border-t border-gray-100 pt-3 text-xs text-slate-400 space-y-1">
+              <p><i class="fa-regular fa-clock mr-1"></i> <strong>Estimated Study Time:</strong> 45 minutes</p>
+              <p><i class="fa-solid fa-list-check mr-1"></i> <strong>Interactions:</strong> Complete SVA diagnostic & practice sets</p>
+            </div>
+          </div>
+          <div class="pt-6">
+            <a href="./subject-verb-agreement/index.html" class="inline-flex items-center justify-center w-full bg-ielts-navy hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded transition focus-ring text-xs shadow-sm">
+              Enter Agreement Lab <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SYLLABUS DETAIL (IELTS ACADEMIC GRA ALIGNMENT) -->
+    <section class="bg-white border border-gray-200 rounded-xl p-6 space-y-6">
+      <div class="border-b border-gray-150 pb-3">
+        <h3 class="text-lg font-bold text-ielts-navy flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-ielts-blue"></i>
+          IELTS Academic Grammatical Range & Accuracy (GRA) Framework
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">Understanding the difference between Band 5.0 and Band 7.0+</p>
+      </div>
+
+      <div class="overflow-x-auto border border-gray-200 rounded-lg">
+        <table class="min-w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-ielts-navy text-white">
+              <th class="p-3 font-semibold border-b">IELTS Band</th>
+              <th class="p-3 font-semibold border-b">Public Descriptors (Writing Task 2 / Speaking Part 3)</th>
+              <th class="p-3 font-semibold border-b">Key Grammar Blockers</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-slate-700">
+            <tr class="hover:bg-gray-50">
+              <td class="p-3 font-bold text-ielts-crimson whitespace-nowrap">Band 5.0</td>
+              <td class="p-3">Uses only a limited range of structures. Attempts complex sentences, but these tend to be less accurate than simple sentences. Systematic errors occur frequently.</td>
+              <td class="p-3">Frequent run-ons and comma splices. Dependent clauses left as fragments. Simple agreement errors when modifying nouns.</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3 font-bold text-ielts-amber whitespace-nowrap">Band 6.0</td>
+              <td class="p-3">Uses a mix of simple and complex sentence forms. Makes some errors in grammar and punctuation, but they rarely reduce overall communication.</td>
+              <td class="p-3">Isolated clause integration errors (e.g., mispunctuating "however" or "therefore"). S-V agreement fails occasionally under high sentence complexity.</td>
+            </tr>
+            <tr class="bg-emerald-50 hover:bg-emerald-100">
+              <td class="p-3 font-bold text-emerald-800 whitespace-nowrap"><i class="fa-solid fa-circle-check mr-1"></i>Band 7.0+</td>
+              <td class="p-3">Uses a wide range of structures. Produces a majority of error-free sentences. Has good control of grammar and punctuation but may make a few small errors.</td>
+              <td class="p-3">Perfect clause boundary control. Diverse range of subordinators (although, because, which). Flawless agreement under embedding.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-lg border border-gray-150">
+        <div>
+          <h4 class="font-bold text-ielts-navy uppercase tracking-wider mb-2">Editing Checklist: Sentence Boundaries</h4>
+          <ul class="list-disc pl-4 space-y-1.5 text-slate-600">
+            <li><strong>Fragments:</strong> Verify that every clause starting with <em>because, although, while</em> has a matching main clause.</li>
+            <li><strong>Comma Splices:</strong> Ensure you are not linking independent clauses with just a comma. Use a semicolon or conjunction.</li>
+            <li><strong>Conjunctive Adverbs:</strong> Semicolons or periods must precede words like <em>however</em>, <em>therefore</em>, or <em>furthermore</em>.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-ielts-navy uppercase tracking-wider mb-2">Editing Checklist: Subject-Verb Agreement</h4>
+          <ul class="list-disc pl-4 space-y-1.5 text-slate-600">
+            <li><strong>Embedded Clauses:</strong> Track the true subject when prepositional phrases or relative clauses sit between the subject and verb.</li>
+            <li><strong>Collective Nouns:</strong> Identify if nouns like <em>government, group, committee</em> require singular or plural verb configurations.</li>
+            <li><strong>Compound Subject:</strong> Check if subjects joined by <em>and</em> or <em>or/neither</em> are correctly handled.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM FOOTER (no-print) -->
+  <footer class="no-print bg-slate-900 text-gray-400 py-6 px-6 mt-12 text-center text-xs border-t border-slate-800">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <p>&copy; 2026 IELTS Grammar Lab Workspace. Built for university aspirants.</p>
+      <p class="text-[10px] text-slate-500">IELTS is a registered trademark of University of Cambridge ESOL, the British Council, and IDP Education Australia, which are not affiliated with this training tool.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Sync Status Badges
+      const stateBoundaries = localStorage.getItem("ielts_grammar_lab_state_boundaries");
+      const stateSva = localStorage.getItem("ielts_sva_state");
+
+      const badgeBoundaries = document.getElementById("boundaries-status-badge");
+      const badgeSva = document.getElementById("sva-status-badge");
+
+      if (stateBoundaries) {
+        try {
+          const parsed = JSON.parse(stateBoundaries);
+          if (parsed.diagnosticCompleted) {
+            // Check if exit ticket is completed to label as "Completed"
+            if (parsed.exitTicketChecked) {
+              badgeBoundaries.innerText = "Completed";
+              badgeBoundaries.className = "bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-emerald-200";
+            } else {
+              badgeBoundaries.innerText = "In Progress";
+              badgeBoundaries.className = "bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-amber-200";
+            }
+          } else {
+            badgeBoundaries.innerText = "Not Started";
+            badgeBoundaries.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+          }
+        } catch(e) {
+          badgeBoundaries.innerText = "Not Started";
+          badgeBoundaries.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+        }
+      } else {
+        badgeBoundaries.innerText = "Not Started";
+        badgeBoundaries.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+      }
+
+      if (stateSva) {
+        try {
+          const parsed = JSON.parse(stateSva);
+          if (parsed.diagnosticCompleted) {
+            // SVA module key for exit/completed? Usually diagnosticCompleted implies in progress or done
+            // Let's check SVA object fields to see if there is another field, but diagnosticCompleted is safe to check
+            badgeSva.innerText = "In Progress";
+            badgeSva.className = "bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-amber-200";
+          } else {
+            badgeSva.innerText = "Not Started";
+            badgeSva.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+          }
+        } catch(e) {
+          badgeSva.innerText = "Not Started";
+          badgeSva.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+        }
+      } else {
+        badgeSva.innerText = "Not Started";
+        badgeSva.className = "bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-full uppercase border border-slate-200";
+      }
+    });
+  </script>
+
+</body>
+</html>
